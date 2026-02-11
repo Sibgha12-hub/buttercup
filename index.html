@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Buttercup 🌼</title>
+
+<!-- Dreamy Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #ffd6ec, #ff9eb5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Glowing Name */
+.glow-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    color: white;
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px #ff4da6,
+        0 0 40px #ff4da6,
+        0 0 60px #ff1a8c;
+    animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px #ff4da6; }
+    to { text-shadow: 0 0 20px #fff, 0 0 40px #ff1a8c, 0 0 60px #ff1a8c; }
+}
+
+/* Card */
+.container {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    padding: 60px;
+    border-radius: 40px;
+    text-align: center;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.3);
+    width: 500px;
+    color: white;
+    transition: 0.5s ease;
+}
+
+button {
+    padding: 12px 30px;
+    margin: 20px;
+    font-size: 18px;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: white;
+    color: #ff4da6;
+}
+
+#noBtn {
+    background: #333;
+    color: white;
+    position: absolute;
+}
+
+/* Falling petals */
+.petal {
+    position: absolute;
+    top: -20px;
+    width: 15px;
+    height: 15px;
+    background: pink;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(45deg);
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Final Message */
+#finalMessage {
+    display: none;
+    font-size: 22px;
+    line-height: 1.8;
+    animation: fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4d1a6c6e2b.mp3?filename=romantic-piano-110624.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="card">
+    <div class="glow-name">Buttercup 🌼</div>
+    <p style="margin-top:20px;">Will you be my Valentine?</p>
+
+    <button id="yesBtn">Yes 💛</button>
+    <button id="noBtn">No 🙈</button>
+
+    <div id="finalMessage">
+        To all those who are taken,  
+        almost taken,  
+        taken for granted,  
+        waiting to be taken,  
+        assumed to be taken,  
+        and those who aren't taken seriously...  
+
+        I already have my Valentine.  
+
+        It's you, Buttercup. 🌼  
+
+        I know you have better days ahead —  
+        and I hope I get to be part of them.
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const finalMessage = document.getElementById("finalMessage");
+
+let scale = 1;
+
+// NO runs, YES grows slightly
+noBtn.addEventListener("mouseover", function() {
+    const x = Math.random() * 400;
+    const y = Math.random() * 300;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    if(scale < 1.7){
+        scale += 0.08;
+        yesBtn.style.transform = "scale(" + scale + ")";
+    }
+});
+
+// YES clicked
+yesBtn.addEventListener("click", function() {
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    finalMessage.style.display = "block";
+});
+
+// Falling petals generator
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 10000);
+}
+
+setInterval(createPetal, 300);
+</script>
+
+</body>
+</html>
+
+
